@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSC Ultra Tracker & Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme"> 
+
+    <div class="dashboard-layout">
+        
+        <!-- ================= LEFT SIDEBAR ================= -->
+        <aside class="sidebar">
+            <div class="sidebar-box">
+                <h2>⚙️ Controls & Theme</h2>
+                <div class="control-buttons">
+                    <button id="themeToggleBtn" class="btn-control">🌓 Toggle Theme</button>
+                    <button id="resetBtn" class="btn-control btn-danger">⚠️ Reset Data</button>
+                </div>
+            </div>
+
+            <!-- Admission Focus -->
+            <div class="sidebar-box">
+                <h2>🎯 Admission Target</h2>
+                <select id="admissionFocus" class="select-input">
+                    <option value="Not Set">Select Your Focus</option>
+                    <option value="Engineering (BUET/CKRUET)">Engineering (BUET/CKRUET)</option>
+                    <option value="Medical (Govt. Medical)">Medical (Govt. Medical)</option>
+                    <option value="Public University (DU/KA/JU)">Public University (DU/KA)</option>
+                </select>
+                <div class="focus-display">My Focus: <span id="focusText">Not Set</span></div>
+            </div>
+
+            <!-- Daily Study Logger -->
+            <div class="sidebar-box">
+                <h2>📝 Daily Study Log</h2>
+                <textarea id="dailyNote" placeholder="আজকে কী কী পড়লেন আর কী কী ইম্প্রুভমেন্ট হলো লিখে রাখুন..."></textarea>
+                <button id="saveNoteBtn" class="btn-control">💾 Save Log</button>
+                <div class="monthly-report">
+                    <h3>📊 Previous Progress Summary</h3>
+                    <div id="monthlyReportText">No saved history.</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ================= MAIN CONTENT AREA ================= -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h1>🚀 HSC Ultimate Syllabus Matrix</h1>
+                <div class="motivation-banner" id="motivationQuote">“শুরুটা যেকোনো সময় করা যায়, কিন্তু শেষটা সুন্দর করার জন্য আজকেই লড়তে হবে!”</div>
+
+                <!-- Global Progress Bar -->
+                <div class="global-progress-card">
+                    <div class="progress-info">
+                        <span>Total Syllabus Completed</span>
+                        <span class="badge" id="globalPercent">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="globalProgressBar" class="progress-bar-fill"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Subjects Container -->
+            <div class="accordion-container">
+                
+                <!-- PHYSICS -->
+                <div class="subject-node" id="node-physics">
+                    <div class="node-header main-subject" onclick="toggleMainSubject('physics')">
+                        <span>🔮 পদার্থবিজ্ঞান (Physics)</span>
+                        
+                    </div>
+                    
+                    <div id="physics-papers" class="node-content hidden">
+                        <div class="sub-node">
+                            <div class="node-header sub-paper" onclick="togglePaper('physics-1st')">
+                                <span>📚 ১ম পত্র</span>
+                                <span class="badge sub-badge" id="badge-physics-1st">0%</span>
+                            </div>
+                            <div id="physics-1st" class="chapter-list hidden">
+                                <label><input type="checkbox" class="ch-check" data-sub="physics" data-paper="1st"> ভৌত জগৎ ও পরিমাপ</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="physics" data-paper="1st"> ভেক্টর</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="physics" data-paper="1st"> গতিবিদ্যা</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="physics" data-paper="1st"> নিউটনীয় বলবিদ্যা</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="physics" data-paper="1st"> কাজ, শক্তি ও ক্ষমতা</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="physics" data-paper="1st"> মহাকর্ষ ও অভিকর্ষ</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="physics" data-paper="1st"> পদার্থের গাঠনিক ধর্ম</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="physics" data-paper="1st"> পর্যায়বৃত্ত গতি</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="physics" data-paper="1st"> তরঙ্গ</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="physics" data-paper="1st"> আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব</label>
+                            </div>
+                        </div>
+                        <div class="sub-node">
+                            <div class="node-header sub-paper" onclick="togglePaper('physics-2nd')">
+                                <span>📚 ২য় পত্র</span>
+                                <span class="badge sub-badge" id="badge-physics-2nd">0%</span>
+                            </div>
+                            <div id="physics-2nd" class="chapter-list hidden">
+                                <label><input type="checkbox" class="ch-check" data-sub="physics" data-paper="2nd"> তাপগতিবিদ্যা</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="physics" data-paper="2nd"> স্থির তড়িৎ</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="physics" data-paper="2nd"> চল তড়িৎ</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="physics" data-paper="2nd"> তড়িৎ প্রবাহের চুম্বক ক্রিয়া</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="physics" data-paper="2nd"> তাড়িতচৌম্বক আবেশ</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="physics" data-paper="2nd"> জ্যামিতিক আলোকবিজ্ঞান</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="physics" data-paper="2nd"> ভৌত আলোকবিজ্ঞান</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="physics" data-paper="2nd"> আধুনিক পদার্থবিজ্ঞান</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="physics" data-paper="2nd"> পরমাণুর মডেল</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="physics" data-paper="2nd"> সেমিকন্ডাক্টর ও ইলেকট্রনিক্স</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="physics" data-paper="2nd"> জ্যোতির্বিজ্ঞান</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHEMISTRY -->
+                <div class="subject-node" id="node-chemistry">
+                    <div class="node-header main-subject" onclick="toggleMainSubject('chemistry')">
+                        <span>🧪 রসায়ন (Chemistry)</span>
+                        
+                    </div>
+                    <div id="chemistry-papers" class="node-content hidden">
+                        <div class="sub-node">
+                            <div class="node-header sub-paper" onclick="togglePaper('chemistry-1st')">
+                                <span>📚 ১ম পত্র</span>
+                                <span class="badge sub-badge" id="badge-chemistry-1st">0%</span>
+                            </div>
+                            <div id="chemistry-1st" class="chapter-list hidden">
+                                <label><input type="checkbox" class="ch-check" data-sub="chemistry" data-paper="1st"> ল্যাবরেটরির নিরাপদ ব্যবহার</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="chemistry" data-paper="1st"> গুণগত রসায়ন</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="chemistry" data-paper="1st"> মৌলের পর্যায়বৃত্ত ধর্ম</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="chemistry" data-paper="1st"> রাসায়নিক পরিবর্তন</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="chemistry" data-paper="1st"> কর্মমুখী রসায়ন</label>
+                            </div>
+                        </div>
+                        <div class="sub-node">
+                            <div class="node-header sub-paper" onclick="togglePaper('chemistry-2nd')">
+                                <span>📚 ২য় পত্র</span>
+                                <span class="badge sub-badge" id="badge-chemistry-2nd">0%</span>
+                            </div>
+                            <div id="chemistry-2nd" class="chapter-list hidden">
+                                <label><input type="checkbox" class="ch-check" data-sub="chemistry" data-paper="2nd"> পরিবেশ রসায়ন</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="chemistry" data-paper="2nd"> জৈব রসায়ন</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="chemistry" data-paper="2nd"> পরিমাণগত রসায়ন</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="chemistry" data-paper="2nd"> তড়িৎ রসায়ন</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HIGHER MATH -->
+<div class="subject-node" id="node-math">
+    <div class="node-header main-subject" onclick="toggleMainSubject('math')">
+        <span>📐 উচ্চতর গণিত (Higher Math)</span>
+        
+    </div>
+    
+    <div id="math-papers" class="node-content hidden">
+        <!-- ১ম পত্র (১০টি চ্যাপ্টার) -->
+        <div class="sub-node">
+            <div class="node-header sub-paper" onclick="togglePaper('math-1st')">
+                <span>📚 ১ম পত্র</span>
+                <span class="badge sub-badge" id="badge-math-1st">0%</span>
+            </div>
+            <div id="math-1st" class="chapter-list hidden">
+                <div class="chapter-block">
+                    <label><input type="checkbox" class="ch-check" data-sub="math" data-paper="1st">  ম্যাট্রিক্স ও নির্ণায়ক</label>
+                    <label><input type="checkbox" class="ch-check" data-sub="math" data-paper="1st">  ভেক্টর</label>
+                    <label><input type="checkbox" class="ch-check" data-sub="math" data-paper="1st">  সরলরেখা</label>
+                    <label><input type="checkbox" class="ch-check" data-sub="math" data-paper="1st">  বৃত্ত</label>
+                    <label><input type="checkbox" class="ch-check" data-sub="math" data-paper="1st">  বিন্যাস ও সমাবেশ</label>
+                    <label><input type="checkbox" class="ch-check" data-sub="math" data-paper="1st">  ত্রিকোণমিতিক অনুপাত</label>
+                    <label><input type="checkbox" class="ch-check" data-sub="math" data-paper="1st">  সংযুক্ত কোণের ত্রিকোণমিতিক অনুপাত</label>
+                    <label><input type="checkbox" class="ch-check" data-sub="math" data-paper="1st">  ফাংশন ও ফাংশনের লেখচিত্র</label>
+                    <label><input type="checkbox" class="ch-check" data-sub="math" data-paper="1st">  অন্তরীকরণ</label>
+                    <label><input type="checkbox" class="ch-check" data-sub="math" data-paper="1st">  যোগজীকরণ</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- ২য় পত্র (১০টি চ্যাপ্টার) -->
+        <div class="sub-node">
+            <div class="node-header sub-paper" onclick="togglePaper('math-2nd')">
+                <span>📚 ২য় পত্র</span>
+                <span class="badge sub-badge" id="badge-math-2nd">0%</span>
+            </div>
+            <div id="math-2nd" class="chapter-list hidden">
+                <div class="chapter-block">
+                    <label><input type="checkbox" class="ch-check" data-sub="math" data-paper="2nd">  বাস্তব সংখ্যা ও অসমতা</label>
+                    <label><input type="checkbox" class="ch-check" data-sub="math" data-paper="2nd">  জটিল সংখ্যা</label>
+                    <label><input type="checkbox" class="ch-check" data-sub="math" data-paper="2nd">  বহুপদী ও বহুপদী সমীকরণ</label>
+                    <label><input type="checkbox" class="ch-check" data-sub="math" data-paper="2nd">  বিপরীত ত্রিকোণমিতিক ফাংশন</label>
+                    <label><input type="checkbox" class="ch-check" data-sub="math" data-paper="2nd">  কনিক</label>
+                    <label><input type="checkbox" class="ch-check" data-sub="math" data-paper="2nd">  স্থিতিবিদ্যা</label>
+                    <label><input type="checkbox" class="ch-check" data-sub="math" data-paper="2nd">  সমতলে বস্তুর গতিবিদ্যা</label>
+                    <label><input type="checkbox" class="ch-check" data-sub="math" data-paper="2nd">  বিস্তার পরিমাপ</label>
+                    <label><input type="checkbox" class="ch-check" data-sub="math" data-paper="2nd">  সম্ভাবনা</label>
+                    <label><input type="checkbox" class="ch-check" data-sub="math" data-paper="2nd">  দ্বিপদী বিস্তৃতি</label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+  <!-- Biology -->
+              <div class="subject-node" id="node-biology">
+    <div class="node-header main-subject" onclick="toggleMainSubject('biology')"><span>🧬 জীববিজ্ঞান</span></div>
+    <div id="biology-papers" class="node-content hidden">
+        
+        <div class="sub-node">
+            <div class="node-header sub-paper" onclick="togglePaper('biology-1st')">
+                <span>📚 ১ম পত্র</span>
+                <span class="badge" id="badge-biology-1st">0%</span>
+            </div>
+            <div id="biology-1st" class="chapter-list hidden">
+                <script>
+                    const bio1Chapters = [
+                        "১. কোষ ও এর গঠন", "২. কোষ বিভাজন", "৩. নগ্নবীজী ও আবৃতবীজী উদ্ভিদ", "৪. অণুজীব", 
+                        "৫. শৈবাল ও ছত্রাক", "৬. ব্রায়োফাইটা ও টেরিডোফাইটা", "৭. নগ্নবীজী ও আবৃতবীজী উদ্ভিদ (তত্ত্বীয়)", 
+                        "৮. টিস্যু ও টিস্যুতন্ত্র", "৯. উদ্ভিদ শারীরতত্ত্ব", "১০. উদ্ভিদ প্রজনন"
+                    ];
+                    bio1Chapters.forEach((name, index) => {
+                        document.write(`<label><input type="checkbox" class="ch-check" data-sub="biology" data-paper="1st"> ${name}</label>`);
+                    });
+                </script>
+            </div>
+        </div>
+
+        <div class="sub-node">
+            <div class="node-header sub-paper" onclick="togglePaper('biology-2nd')">
+                <span>📚 ২য় পত্র</span>
+                <span class="badge" id="badge-biology-2nd">0%</span>
+            </div>
+            <div id="biology-2nd" class="chapter-list hidden">
+                <script>
+                    const bio2Chapters = [
+                        "১. প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস", "২. প্রাণীর পরিচিতি (হাইড্রা)", "৩. মানবদেহের পরিপাক ও শোষণ", 
+                        "৪. রক্ত ও সংবহন", "৫. শ্বাসক্রিয়া ও শ্বসন", "৬. বর্জ্য ও নিষ্কাশন", "৭. চলন ও অঙ্গচালনা", 
+                        "৮. সমন্বয় ও নিয়ন্ত্রণ", "৯. মানব জীবনের ধারাবাহিকতা", "১০. প্রাণীর প্রতিরক্ষা"
+                    ];
+                    bio2Chapters.forEach((name, index) => {
+                        document.write(`<label><input type="checkbox" class="ch-check" data-sub="biology" data-paper="2nd"> ${name}</label>`);
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+</div>
+
+                <!-- ADDED: ICT SUB -->
+                <div class="subject-node" id="node-ict">
+                    <div class="node-header main-subject" onclick="toggleMainSubject('ict')">
+                        <span>💻 তথ্য ও যোগাযোগ প্রযুক্তি (ICT)</span>
+                        
+                    </div>
+                    <div id="ict-papers" class="node-content hidden">
+                        <div class="sub-node">
+                            <div class="node-header sub-paper" onclick="togglePaper('ict-1st')">
+                                <span>📚 সম্পূর্ণ সিলেবাস</span>
+                                <span class="badge sub-badge" id="badge-ict-1st">0%</span>
+                            </div>
+                            <div id="ict-1st" class="chapter-list hidden">
+                                <label><input type="checkbox" class="ch-check" data-sub="ict" data-paper="1st"> তথ্য ও যোগাযোগ প্রযুক্তি: বিশ্ব ও বাংলাদেশ প্রেক্ষিত</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="ict" data-paper="1st"> কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="ict" data-paper="1st"> সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="ict" data-paper="1st"> ওয়েব ডিজাইন পরিচিতি এবং HTML</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="ict" data-paper="1st"> প্রোগ্রামিং ভাষা (C Language)</label>
+                                <label><input type="checkbox" class="ch-check" data-sub="ict" data-paper="1st"> ডাটাবেজ ম্যানেজমেন্ট সিস্টেম</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

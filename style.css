@@ -1,0 +1,61 @@
+.dark-theme {
+    --bg-main: #0b0f19;
+    --bg-side: #111827;
+    --bg-card: #1f2937;
+    --text-primary: #f9fafb;
+    --text-muted: #9ca3af;
+    --accent: #38bdf8;
+    --green: #4ade80;
+    --border: #374151;
+}
+
+.light-theme {
+    --bg-main: #f3f4f6;
+    --bg-side: #ffffff;
+    --bg-card: #e5e7eb;
+    --text-primary: #111827;
+    --text-muted: #4b5563;
+    --accent: #0284c7;
+    --green: #16a34a;
+    --border: #d1d5db;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+body { background-color: var(--bg-main); color: var(--text-primary); transition: background 0.3s, color 0.3s; }
+
+.dashboard-layout { display: flex; flex-wrap: wrap; min-height: 100vh; }
+.sidebar { flex: 1 1 300px; background-color: var(--bg-side); padding: 20px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 20px; }
+.sidebar-box { background: var(--bg-main); padding: 15px; border-radius: 12px; border: 1px solid var(--border); }
+.sidebar-box h2 { font-size: 16px; margin-bottom: 12px; color: var(--accent); }
+.main-content { flex: 3 1 500px; padding: 30px 20px; }
+
+.btn-control { width: 100%; padding: 10px; margin-bottom: 8px; border-radius: 6px; border: none; background: var(--bg-card); color: var(--text-primary); font-weight: bold; cursor: pointer; transition: 0.2s; }
+.btn-control:hover { background: var(--border); }
+.btn-danger { background: #ef4444; color: white; }
+.btn-danger:hover { background: #b91c1c; }
+
+.select-input, textarea { width: 100%; padding: 10px; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 10px; }
+textarea { height: 100px; resize: none; }
+.focus-display { padding: 8px; background: rgba(56, 189, 248, 0.1); border-left: 4px solid var(--accent); font-weight: bold; }
+
+.motivation-banner { background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(74, 222, 128, 0.2)); padding: 15px; border-radius: 12px; text-align: center; font-style: italic; margin-bottom: 20px; border: 1px solid var(--border); }
+
+.global-progress-card { background: var(--bg-side); padding: 20px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 30px; }
+.progress-info { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 10px; }
+.progress-bar-bg { background: var(--bg-main); height: 16px; border-radius: 8px; overflow: hidden; }
+.progress-bar-fill { background: linear-gradient(90deg, var(--accent), var(--green)); width: 0%; height: 100%; transition: width 0.5s; }
+
+.node-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: var(--bg-side); border: 1px solid var(--border); margin-bottom: 8px; border-radius: 10px; cursor: pointer; font-weight: bold; user-select: none; }
+.main-subject { border-left: 5px solid var(--accent); font-size: 18px; }
+.sub-paper { background: var(--bg-card); margin-left: 15px; font-size: 15px; border-left: 4px solid var(--green); }
+.badge { background: var(--bg-main); padding: 4px 10px; border-radius: 20px; font-size: 13px; color: var(--green); }
+
+/* --- Topic Wise Chapter Styling --- */
+.chapter-list { margin-left: 15px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 15px; padding: 10px; }
+.chapter-block { background: rgba(255, 255, 255, 0.02); padding: 12px; border-radius: 8px; border: 1px solid var(--border); }
+.chapter-block h4 { font-size: 14px; color: var(--accent); margin-bottom: 8px; border-left: 3px solid var(--accent); padding-left: 8px; }
+.chapter-block label { display: flex; align-items: center; padding: 8px; background: var(--bg-side); border-radius: 5px; cursor: pointer; margin-bottom: 4px; font-size: 13px; }
+.chapter-block input { margin-right: 12px; accent-color: var(--green); }
+
+.chapter-block label:has(input:checked) { color: var(--text-muted); text-decoration: line-through; opacity: 0.6; }
+.hidden { display: none !important; }
